@@ -6,7 +6,7 @@ void runBestFit() {
 
     std::vector<int> holes, processes;
 
-    if (!getAllocationInput(holes, processesgit))
+    if (!getAllocationInput(holes, processes))
         return;
 
     std::vector<AllocationResult> results;
