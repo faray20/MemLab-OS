@@ -5,36 +5,39 @@
 #include <algorithm>
 #include <iomanip>
 #include <limits>
+#include <iostream>
+
+using namespace std;
 
 inline bool readReplacementInput(
-    std::vector<int>& refs,
+    vector<int>& refs,
     int& frameCount) {
 
     int n;
 
-    std::cout << "Enter number of frames: ";
+    cout << "Enter number of frames: ";
 
-    if (!(std::cin >> frameCount) || frameCount <= 0) {
-        std::cout << "Invalid frame count.\n";
+    if (!(cin >> frameCount) || frameCount <= 0) {
+        cout << "Invalid frame count.\n";
         return false;
     }
 
-    std::cout << "Enter length of reference string: ";
+    cout << "Enter length of reference string: ";
 
-    if (!(std::cin >> n) || n <= 0) {
-        std::cout << "Invalid reference string length.\n";
+    if (!(cin >> n) || n <= 0) {
+        cout << "Invalid reference string length.\n";
         return false;
     }
 
     refs.resize(n);
 
-    std::cout << "Enter " << n
+    cout << "Enter " << n
               << " page numbers (non-negative integers):\n";
 
     for (int i = 0; i < n; i++) {
 
-        if (!(std::cin >> refs[i]) || refs[i] < 0) {
-            std::cout << "Invalid page number.\n";
+        if (!(cin >> refs[i]) || refs[i] < 0) {
+            cout << "Invalid page number.\n";
             return false;
         }
     }
@@ -44,25 +47,25 @@ inline bool readReplacementInput(
 
 inline void printReplacementStep(
     int page,
-    const std::vector<int>& frames,
+    const vector<int>& frames,
     bool hit) {
 
-    std::cout << page << "\t";
+    cout << page << "\t";
 
     for (int f : frames) {
 
         if (f == -1)
-            std::cout << "- ";
+            cout << "- ";
         else
-            std::cout << f << " ";
+            cout << f << " ";
     }
 
-    std::cout << "\t" << (hit ? "HIT" : "FAULT") << "\n";
+    cout << "\t" << (hit ? "HIT" : "FAULT") << "\n";
 }
 
 inline void printReplacementTotals(int hits, int faults) {
 
-    std::cout << "\nTotal page hits: " << hits
+    cout << "\nTotal page hits: " << hits
               << "\nTotal page faults: " << faults << "\n";
 }
 

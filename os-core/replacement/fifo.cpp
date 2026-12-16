@@ -1,26 +1,29 @@
 #include "replacement_common.h"
+#include <iostream>
+
+using namespace std;
 
 void runFIFO() {
 
-    std::cout << "\n--- FIFO Page Replacement ---\n";
+    cout << "\n--- FIFO Page Replacement ---\n";
 
-    std::vector<int> refs;
+    vector<int> refs;
     int frameCount;
 
     if (!readReplacementInput(refs, frameCount))
         return;
 
-    std::vector<int> frames(frameCount, -1);
+    vector<int> frames(frameCount, -1);
 
     int next = 0;
     int hits = 0;
     int faults = 0;
 
-    std::cout << "Page\tFrames\t\tResult\n";
+    cout << "Page\tFrames\t\tResult\n";
 
     for (int page : refs) {
 
-        bool hit = std::find(
+        bool hit = find(
             frames.begin(),
             frames.end(),
             page

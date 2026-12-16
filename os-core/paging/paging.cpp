@@ -2,61 +2,64 @@
 #include <unordered_map>
 #include <iomanip>
 #include <limits>
+#include <iostream>
+
+using namespace std;
 
 void runPaging() {
 
-    std::cout << "\n--- Paging: Logical to Physical Address Translation ---\n";
+    cout << "\n--- Paging: Logical to Physical Address Translation ---\n";
 
     int pageSize, pageCount, frameCount, tlbCapacity, addressCount;
 
-    std::cout << "Enter page size (positive integer): ";
+    cout << "Enter page size (positive integer): ";
 
-    if (!(std::cin >> pageSize) || pageSize <= 0) {
-        std::cout << "Invalid page size.\n";
+    if (!(cin >> pageSize) || pageSize <= 0) {
+        cout << "Invalid page size.\n";
         return;
     }
 
-    std::cout << "Enter number of logical pages: ";
+    cout << "Enter number of logical pages: ";
 
-    if (!(std::cin >> pageCount) || pageCount <= 0) {
-        std::cout << "Invalid page count.\n";
+    if (!(cin >> pageCount) || pageCount <= 0) {
+        cout << "Invalid page count.\n";
         return;
     }
 
-    std::cout << "Enter number of physical frames: ";
+    cout << "Enter number of physical frames: ";
 
-    if (!(std::cin >> frameCount) || frameCount <= 0) {
-        std::cout << "Invalid frame count.\n";
+    if (!(cin >> frameCount) || frameCount <= 0) {
+        cout << "Invalid frame count.\n";
         return;
     }
 
-    std::vector<int> pageTable(pageCount, -1);
+    vector<int> pageTable(pageCount, -1);
 
-    std::cout << "Enter frame number for each page "
+    cout << "Enter frame number for each page "
               << "(-1 if page is not in memory):\n";
 
     for (int page = 0; page < pageCount; page++) {
 
-        std::cout << "Page " << page << ": ";
+        cout << "Page " << page << ": ";
 
-        if (!(std::cin >> pageTable[page]) ||
+        if (!(cin >> pageTable[page]) ||
             pageTable[page] < -1 ||
             pageTable[page] >= frameCount) {
 
-            std::cout << "Invalid frame mapping.\n";
+            cout << "Invalid frame mapping.\n";
             return;
         }
     }
 
-    std::cout << "Enter TLB capacity: ";
+    cout << "Enter TLB capacity: ";
 
-    if (!(std::cin >> tlbCapacity) || tlbCapacity < 0) {
-        std::cout << "Invalid TLB capacity.\n";
+    if (!(cin >> tlbCapacity) || tlbCapacity < 0) {
+        cout << "Invalid TLB capacity.\n";
         return;
     }
 
-    std::unordered_map<int, int> tlb;
-    std::vector<int> tlbOrder;
+    unordered_map<int, int> tlb;
+    vector<int> tlbOrder;
 
     for (int page = 0;
          page < pageCount &&
@@ -69,10 +72,10 @@ void runPaging() {
         }
     }
 
-    std::cout << "Enter number of logical addresses to translate: ";
+    cout << "Enter number of logical addresses to translate: ";
 
-    if (!(std::cin >> addressCount) || addressCount <= 0) {
-        std::cout << "Invalid address count.\n";
+    if (!(cin >> addressCount) || addressCount <= 0) {
+        cout << "Invalid address count.\n";
         return;
     }
 
@@ -80,10 +83,10 @@ void runPaging() {
 
         long long logicalAddress;
 
-        std::cout << "\nLogical address " << i + 1 << ": ";
+        cout << "\nLogical address " << i + 1 << ": ";
 
-        if (!(std::cin >> logicalAddress) || logicalAddress < 0) {
-            std::cout << "Invalid logical address.\n";
+        if (!(cin >> logicalAddress) || logicalAddress < 0) {
+            cout << "Invalid logical address.\n";
             return;
         }
 
@@ -91,7 +94,7 @@ void runPaging() {
         long long offset = logicalAddress % pageSize;
 
         if (pageLong >= pageCount) {
-            std::cout << "Address is outside the logical address space.\n";
+            cout << "Address is outside the logical address space.\n";
             continue;
         }
 
@@ -104,11 +107,11 @@ void runPaging() {
 
             frame = found->second;
 
-            std::cout << "TLB: HIT\n";
+            cout << "TLB: HIT\n";
         }
         else {
 
-            std::cout << "TLB: MISS\n";
+            cout << "TLB: MISS\n";
 
             frame = pageTable[page];
 
@@ -127,20 +130,20 @@ void runPaging() {
             }
         }
 
-        std::cout << "Page number: " << page << "\n";
-        std::cout << "Offset: " << offset << "\n";
+        cout << "Page number: " << page << "\n";
+        cout << "Offset: " << offset << "\n";
 
         if (frame == -1) {
 
-            std::cout << "Page fault: page is not currently mapped to a frame.\n";
+            cout << "Page fault: page is not currently mapped to a frame.\n";
         }
         else {
 
             long long physicalAddress =
                 static_cast<long long>(frame) * pageSize + offset;
 
-            std::cout << "Frame number: " << frame << "\n";
-            std::cout << "Physical address: " << physicalAddress << "\n";
+            cout << "Frame number: " << frame << "\n";
+            cout << "Physical address: " << physicalAddress << "\n";
         }
     }
 }
