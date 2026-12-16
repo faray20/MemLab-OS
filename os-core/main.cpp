@@ -1,21 +1,24 @@
 #include "common.h"
 #include <limits>
+#include <iostream>
+
+using namespace std;
 
 int main() {
     int choice;
 
     while (true) {
-        std::cout << "\n====================================\n";
-        std::cout << "          MEMLAB - OS CORE\n";
-        std::cout << "====================================\n";
-        std::cout << "1. Contiguous Memory Allocation\n";
-        std::cout << "2. Paging and Address Translation\n";
-        std::cout << "3. Page Replacement\n";
-        std::cout << "0. Exit\n";
-        std::cout << "Enter choice: ";
+        cout << "\n====================================\n";
+        cout << "          MEMLAB - OS CORE\n";
+        cout << "====================================\n";
+        cout << "1. Contiguous Memory Allocation\n";
+        cout << "2. Paging and Address Translation\n";
+        cout << "3. Page Replacement\n";
+        cout << "0. Exit\n";
+        cout << "Enter choice: ";
 
-        if (!(std::cin >> choice)) {
-            std::cout << "Invalid input. Exiting.\n";
+        if (!(cin >> choice)) {
+            cout << "Invalid input. Exiting.\n";
             break;
         }
 
@@ -25,13 +28,13 @@ int main() {
         if (choice == 1) {
             int option;
 
-            std::cout << "\n1. First Fit\n";
-            std::cout << "2. Best Fit\n";
-            std::cout << "3. Worst Fit\n";
-            std::cout << "4. Next Fit\n";
-            std::cout << "Choice: ";
+            cout << "\n1. First Fit\n";
+            cout << "2. Best Fit\n";
+            cout << "3. Worst Fit\n";
+            cout << "4. Next Fit\n";
+            cout << "Choice: ";
 
-            if (!(std::cin >> option))
+            if (!(cin >> option))
                 break;
 
             switch (option) {
@@ -40,7 +43,7 @@ int main() {
                 case 3: runWorstFit(); break;
                 case 4: runNextFit(); break;
                 default:
-                    std::cout << "Invalid allocation option.\n";
+                    cout << "Invalid allocation option.\n";
             }
         }
         else if (choice == 2) {
@@ -49,13 +52,13 @@ int main() {
         else if (choice == 3) {
             int option;
 
-            std::cout << "\n1. FIFO\n";
-            std::cout << "2. LRU\n";
-            std::cout << "3. Optimal\n";
-            std::cout << "4. Clock\n";
-            std::cout << "Choice: ";
+            cout << "\n1. FIFO\n";
+            cout << "2. LRU\n";
+            cout << "3. Optimal\n";
+            cout << "4. Clock\n";
+            cout << "Choice: ";
 
-            if (!(std::cin >> option))
+            if (!(cin >> option))
                 break;
 
             switch (option) {
@@ -64,15 +67,15 @@ int main() {
                 case 3: runOptimal(); break;
                 case 4: runClock(); break;
                 default:
-                    std::cout << "Invalid replacement option.\n";
+                    cout << "Invalid replacement option.\n";
             }
         }
         else {
-            std::cout << "Invalid main-menu choice.\n";
+            cout << "Invalid main-menu choice.\n";
         }
     }
 
-    std::cout << "MemLab OS Core closed.\n";
+    cout << "MemLab OS Core closed.\n";
 
     return 0;
 }

@@ -1,15 +1,18 @@
 #include "allocation_common.h"
+#include <iostream>
+
+using namespace std;
 
 void runBestFit() {
 
-    std::cout << "\n--- Best Fit Memory Allocation ---\n";
+    cout << "\n--- Best Fit Memory Allocation ---\n";
 
-    std::vector<int> holes, processes;
+    vector<int> holes, processes;
 
     if (!getAllocationInput(holes, processes))
         return;
 
-    std::vector<AllocationResult> results;
+    vector<AllocationResult> results;
 
     for (int i = 0; i < static_cast<int>(processes.size()); i++) {
 

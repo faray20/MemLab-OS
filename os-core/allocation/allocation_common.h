@@ -4,12 +4,15 @@
 #include "../common.h"
 #include <algorithm>
 #include <iomanip>
+#include <iostream>
 
-inline bool readPositiveInt(const std::string& prompt, int& value) {
-    std::cout << prompt;
+using namespace std;
 
-    if (!(std::cin >> value) || value <= 0) {
-        std::cout << "Invalid input. Enter a positive integer.\n";
+inline bool readPositiveInt(const string& prompt, int& value) {
+    cout << prompt;
+
+    if (!(cin >> value) || value <= 0) {
+        cout << "Invalid input. Enter a positive integer.\n";
         return false;
     }
 
@@ -17,20 +20,20 @@ inline bool readPositiveInt(const std::string& prompt, int& value) {
 }
 
 inline void printAllocationSummary(
-    const std::vector<AllocationResult>& results,
-    const std::vector<int>& holes) {
+    const vector<AllocationResult>& results,
+    const vector<int>& holes) {
 
-    std::cout << "\nProcess\tRequest\tBlock\tAllocated\tRemaining\n";
+    cout << "\nProcess\tRequest\tBlock\tAllocated\tRemaining\n";
 
     for (const auto& r : results) {
-        std::cout << "P" << r.processId << "\t"
+        cout << "P" << r.processId << "\t"
                   << r.requested << "\t";
 
         if (r.blockIndex == -1) {
-            std::cout << "Not allocated\t0\t-\n";
+            cout << "Not allocated\t0\t-\n";
         }
         else {
-            std::cout << r.blockIndex + 1 << "\t"
+            cout << r.blockIndex + 1 << "\t"
                       << r.allocated << "\t\t"
                       << r.remaining << "\n";
         }
@@ -41,20 +44,20 @@ inline void printAllocationSummary(
 
     for (int h : holes) {
         totalFree += h;
-        largestHole = std::max(largestHole, h);
+        largestHole = max(largestHole, h);
     }
 
-    std::cout << "\nTotal free memory: " << totalFree << "\n";
-    std::cout << "Largest free block: " << largestHole << "\n";
+    cout << "\nTotal free memory: " << totalFree << "\n";
+    cout << "Largest free block: " << largestHole << "\n";
 
-    std::cout << "External fragmentation indicator "
+    cout << "External fragmentation indicator "
               << "(free memory - largest block): "
               << totalFree - largestHole << "\n";
 }
 
 inline bool getAllocationInput(
-    std::vector<int>& holes,
-    std::vector<int>& processes) {
+    vector<int>& holes,
+    vector<int>& processes) {
 
     int blockCount, processCount;
 
@@ -66,7 +69,7 @@ inline bool getAllocationInput(
 
     for (int i = 0; i < blockCount; i++) {
         if (!readPositiveInt(
-            "Enter size of free block " + std::to_string(i + 1) + ": ",
+            "Enter size of free block " + to_string(i + 1) + ": ",
             holes[i]))
             return false;
     }
@@ -80,7 +83,7 @@ inline bool getAllocationInput(
     for (int i = 0; i < processCount; i++) {
         if (!readPositiveInt(
             "Enter memory required by process " +
-            std::to_string(i + 1) + ": ",
+            to_string(i + 1) + ": ",
             processes[i]))
             return false;
     }
