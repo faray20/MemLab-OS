@@ -1,15 +1,18 @@
 #include "allocation_common.h"
+#include <iostream>
+
+using namespace std;
 
 void runNextFit() {
 
-    std::cout << "\n--- Next Fit Memory Allocation ---\n";
+    cout << "\n--- Next Fit Memory Allocation ---\n";
 
-    std::vector<int> holes, processes;
+    vector<int> holes, processes;
 
     if (!getAllocationInput(holes, processes))
         return;
 
-    std::vector<AllocationResult> results;
+    vector<AllocationResult> results;
 
     int nextPosition = 0;
 
