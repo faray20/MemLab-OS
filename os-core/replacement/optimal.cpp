@@ -1,27 +1,30 @@
 #include "replacement_common.h"
+#include <iostream>
+
+using namespace std;
 
 void runOptimal() {
 
-    std::cout << "\n--- Optimal Page Replacement ---\n";
+    cout << "\n--- Optimal Page Replacement ---\n";
 
-    std::vector<int> refs;
+    vector<int> refs;
     int frameCount;
 
     if (!readReplacementInput(refs, frameCount))
         return;
 
-    std::vector<int> frames(frameCount, -1);
+    vector<int> frames(frameCount, -1);
 
     int hits = 0;
     int faults = 0;
 
-    std::cout << "Page\tFrames\t\tResult\n";
+    cout << "Page\tFrames\t\tResult\n";
 
     for (int i = 0; i < static_cast<int>(refs.size()); i++) {
 
         int page = refs[i];
 
-        bool hit = std::find(
+        bool hit = find(
             frames.begin(),
             frames.end(),
             page
@@ -51,7 +54,7 @@ void runOptimal() {
 
                 for (int j = 0; j < frameCount; j++) {
 
-                    int nextUse = std::numeric_limits<int>::max();
+                    int nextUse = numeric_limits<int>::max();
 
                     for (int k = i + 1;
                          k < static_cast<int>(refs.size());

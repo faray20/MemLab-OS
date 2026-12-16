@@ -1,28 +1,31 @@
 #include "replacement_common.h"
+#include <iostream>
+
+using namespace std;
 
 void runLRU() {
 
-    std::cout << "\n--- LRU Page Replacement ---\n";
+    cout << "\n--- LRU Page Replacement ---\n";
 
-    std::vector<int> refs;
+    vector<int> refs;
     int frameCount;
 
     if (!readReplacementInput(refs, frameCount))
         return;
 
-    std::vector<int> frames(frameCount, -1);
-    std::vector<int> lastUsed(frameCount, -1);
+    vector<int> frames(frameCount, -1);
+    vector<int> lastUsed(frameCount, -1);
 
     int hits = 0;
     int faults = 0;
 
-    std::cout << "Page\tFrames\t\tResult\n";
+    cout << "Page\tFrames\t\tResult\n";
 
     for (int time = 0; time < static_cast<int>(refs.size()); time++) {
 
         int page = refs[time];
 
-        auto it = std::find(
+        auto it = find(
             frames.begin(),
             frames.end(),
             page
