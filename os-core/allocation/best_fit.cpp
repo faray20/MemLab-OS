@@ -3,14 +3,7 @@
 
 using namespace std;
 
-void runBestFit() {
-
-    cout << "\n--- Best Fit Memory Allocation ---\n";
-
-    vector<int> holes, processes;
-
-    if (!getAllocationInput(holes, processes))
-        return;
+vector<AllocationResult> bestFit(vector<int>& holes, const vector<int>& processes) {
 
     vector<AllocationResult> results;
 
@@ -43,6 +36,20 @@ void runBestFit() {
             });
         }
     }
+
+    return results;
+}
+
+void runBestFit() {
+
+    cout << "\n--- Best Fit Memory Allocation ---\n";
+
+    vector<int> holes, processes;
+
+    if (!getAllocationInput(holes, processes))
+        return;
+
+    vector<AllocationResult> results = bestFit(holes, processes);
 
     printAllocationSummary(results, holes);
 }

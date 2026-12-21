@@ -3,22 +3,13 @@
 
 using namespace std;
 
-void runOptimal() {
+ReplacementResult optimalReplace(const vector<int>& refs, int frameCount) {
 
-    cout << "\n--- Optimal Page Replacement ---\n";
-
-    vector<int> refs;
-    int frameCount;
-
-    if (!readReplacementInput(refs, frameCount))
-        return;
+    ReplacementResult result;
+    result.hits = 0;
+    result.faults = 0;
 
     vector<int> frames(frameCount, -1);
-
-    int hits = 0;
-    int faults = 0;
-
-    cout << "Page\tFrames\t\tResult\n";
 
     for (int i = 0; i < static_cast<int>(refs.size()); i++) {
 
@@ -30,13 +21,15 @@ void runOptimal() {
             page
         ) != frames.end();
 
+        int evicted = -1;
+
         if (hit) {
 
-            ++hits;
+            ++result.hits;
         }
         else {
 
-            ++faults;
+            ++result.faults;
 
             int index = -1;
 
@@ -74,11 +67,25 @@ void runOptimal() {
                 }
             }
 
+            evicted = frames[index];
             frames[index] = page;
         }
 
-        printReplacementStep(page, frames, hit);
+        result.steps.push_back({page, frames, hit, evicted});
     }
 
-    printReplacementTotals(hits, faults);
+    return result;
+}
+
+void runOptimal() {
+
+    cout << "\n--- Optimal Page Replacement ---\n";
+
+    vector<int> refs;
+    int frameCount;
+
+    if (!readReplacementInput(refs, frameCount))
+        return;
+
+    printReplacementResult(optimalReplace(refs, frameCount));
 }

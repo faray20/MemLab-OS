@@ -8,6 +8,13 @@
 
 using namespace std;
 
+// Core algorithms: no input/output, used by both the menu and the API.
+// Each one allocates processes into holes and updates holes in place.
+vector<AllocationResult> firstFit(vector<int>& holes, const vector<int>& processes);
+vector<AllocationResult> bestFit(vector<int>& holes, const vector<int>& processes);
+vector<AllocationResult> worstFit(vector<int>& holes, const vector<int>& processes);
+vector<AllocationResult> nextFit(vector<int>& holes, const vector<int>& processes);
+
 inline bool readPositiveInt(const string& prompt, int& value) {
     cout << prompt;
 

@@ -3,6 +3,45 @@
 
 using namespace std;
 
+ReplacementResult fifoReplace(const vector<int>& refs, int frameCount) {
+
+    ReplacementResult result;
+    result.hits = 0;
+    result.faults = 0;
+
+    vector<int> frames(frameCount, -1);
+
+    int next = 0;
+
+    for (int page : refs) {
+
+        bool hit = find(
+            frames.begin(),
+            frames.end(),
+            page
+        ) != frames.end();
+
+        int evicted = -1;
+
+        if (hit) {
+            ++result.hits;
+        }
+        else {
+
+            ++result.faults;
+
+            evicted = frames[next];
+            frames[next] = page;
+
+            next = (next + 1) % frameCount;
+        }
+
+        result.steps.push_back({page, frames, hit, evicted});
+    }
+
+    return result;
+}
+
 void runFIFO() {
 
     cout << "\n--- FIFO Page Replacement ---\n";
@@ -13,36 +52,5 @@ void runFIFO() {
     if (!readReplacementInput(refs, frameCount))
         return;
 
-    vector<int> frames(frameCount, -1);
-
-    int next = 0;
-    int hits = 0;
-    int faults = 0;
-
-    cout << "Page\tFrames\t\tResult\n";
-
-    for (int page : refs) {
-
-        bool hit = find(
-            frames.begin(),
-            frames.end(),
-            page
-        ) != frames.end();
-
-        if (hit) {
-            ++hits;
-        }
-        else {
-
-            ++faults;
-
-            frames[next] = page;
-
-            next = (next + 1) % frameCount;
-        }
-
-        printReplacementStep(page, frames, hit);
-    }
-
-    printReplacementTotals(hits, faults);
+    printReplacementResult(fifoReplace(refs, frameCount));
 }

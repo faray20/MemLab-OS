@@ -3,14 +3,7 @@
 
 using namespace std;
 
-void runNextFit() {
-
-    cout << "\n--- Next Fit Memory Allocation ---\n";
-
-    vector<int> holes, processes;
-
-    if (!getAllocationInput(holes, processes))
-        return;
+vector<AllocationResult> nextFit(vector<int>& holes, const vector<int>& processes) {
 
     vector<AllocationResult> results;
 
@@ -50,6 +43,20 @@ void runNextFit() {
             nextPosition = (chosen + 1) % n;
         }
     }
+
+    return results;
+}
+
+void runNextFit() {
+
+    cout << "\n--- Next Fit Memory Allocation ---\n";
+
+    vector<int> holes, processes;
+
+    if (!getAllocationInput(holes, processes))
+        return;
+
+    vector<AllocationResult> results = nextFit(holes, processes);
 
     printAllocationSummary(results, holes);
 }

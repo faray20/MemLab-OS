@@ -1,10 +1,80 @@
-#include "../common.h"
-#include <unordered_map>
+#include "paging.h"
 #include <iomanip>
 #include <limits>
 #include <iostream>
 
 using namespace std;
+
+PagingSimulator::PagingSimulator(
+    int pageSize,
+    const vector<int>& pageTable,
+    int tlbCapacity)
+    : pageSize(pageSize), pageTable(pageTable), tlbCapacity(tlbCapacity) {
+
+    int pageCount = static_cast<int>(pageTable.size());
+
+    for (int page = 0;
+         page < pageCount &&
+         static_cast<int>(tlbOrder.size()) < tlbCapacity;
+         page++) {
+
+        if (pageTable[page] != -1) {
+            tlb[page] = pageTable[page];
+            tlbOrder.push_back(page);
+        }
+    }
+}
+
+Translation PagingSimulator::translate(long long logicalAddress) {
+
+    Translation t;
+    t.logicalAddress = logicalAddress;
+    t.page = logicalAddress / pageSize;
+    t.offset = logicalAddress % pageSize;
+    t.inRange = t.page < static_cast<long long>(pageTable.size());
+    t.tlbHit = false;
+    t.pageFault = false;
+    t.frame = -1;
+    t.physicalAddress = -1;
+
+    if (!t.inRange)
+        return t;
+
+    int page = static_cast<int>(t.page);
+
+    auto found = tlb.find(page);
+
+    if (found != tlb.end()) {
+
+        t.tlbHit = true;
+        t.frame = found->second;
+    }
+    else {
+
+        t.frame = pageTable[page];
+
+        if (t.frame != -1 && tlbCapacity > 0) {
+
+            if (static_cast<int>(tlbOrder.size()) == tlbCapacity) {
+
+                int oldestPage = tlbOrder.front();
+
+                tlbOrder.erase(tlbOrder.begin());
+                tlb.erase(oldestPage);
+            }
+
+            tlb[page] = t.frame;
+            tlbOrder.push_back(page);
+        }
+    }
+
+    if (t.frame == -1)
+        t.pageFault = true;
+    else
+        t.physicalAddress = static_cast<long long>(t.frame) * pageSize + t.offset;
+
+    return t;
+}
 
 void runPaging() {
 
@@ -58,19 +128,7 @@ void runPaging() {
         return;
     }
 
-    unordered_map<int, int> tlb;
-    vector<int> tlbOrder;
-
-    for (int page = 0;
-         page < pageCount &&
-         static_cast<int>(tlbOrder.size()) < tlbCapacity;
-         page++) {
-
-        if (pageTable[page] != -1) {
-            tlb[page] = pageTable[page];
-            tlbOrder.push_back(page);
-        }
-    }
+    PagingSimulator simulator(pageSize, pageTable, tlbCapacity);
 
     cout << "Enter number of logical addresses to translate: ";
 
@@ -90,60 +148,26 @@ void runPaging() {
             return;
         }
 
-        long long pageLong = logicalAddress / pageSize;
-        long long offset = logicalAddress % pageSize;
+        Translation t = simulator.translate(logicalAddress);
 
-        if (pageLong >= pageCount) {
+        if (!t.inRange) {
             cout << "Address is outside the logical address space.\n";
             continue;
         }
 
-        int page = static_cast<int>(pageLong);
-        int frame = -1;
+        cout << (t.tlbHit ? "TLB: HIT\n" : "TLB: MISS\n");
 
-        auto found = tlb.find(page);
+        cout << "Page number: " << t.page << "\n";
+        cout << "Offset: " << t.offset << "\n";
 
-        if (found != tlb.end()) {
-
-            frame = found->second;
-
-            cout << "TLB: HIT\n";
-        }
-        else {
-
-            cout << "TLB: MISS\n";
-
-            frame = pageTable[page];
-
-            if (frame != -1 && tlbCapacity > 0) {
-
-                if (static_cast<int>(tlbOrder.size()) == tlbCapacity) {
-
-                    int oldestPage = tlbOrder.front();
-
-                    tlbOrder.erase(tlbOrder.begin());
-                    tlb.erase(oldestPage);
-                }
-
-                tlb[page] = frame;
-                tlbOrder.push_back(page);
-            }
-        }
-
-        cout << "Page number: " << page << "\n";
-        cout << "Offset: " << offset << "\n";
-
-        if (frame == -1) {
+        if (t.pageFault) {
 
             cout << "Page fault: page is not currently mapped to a frame.\n";
         }
         else {
 
-            long long physicalAddress =
-                static_cast<long long>(frame) * pageSize + offset;
-
-            cout << "Frame number: " << frame << "\n";
-            cout << "Physical address: " << physicalAddress << "\n";
+            cout << "Frame number: " << t.frame << "\n";
+            cout << "Physical address: " << t.physicalAddress << "\n";
         }
     }
 }

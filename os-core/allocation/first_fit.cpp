@@ -3,14 +3,7 @@
 
 using namespace std;
 
-void runFirstFit() {
-
-    cout << "\n--- First Fit Memory Allocation ---\n";
-
-    vector<int> holes, processes;
-
-    if (!getAllocationInput(holes, processes))
-        return;
+vector<AllocationResult> firstFit(vector<int>& holes, const vector<int>& processes) {
 
     vector<AllocationResult> results;
 
@@ -42,6 +35,20 @@ void runFirstFit() {
             });
         }
     }
+
+    return results;
+}
+
+void runFirstFit() {
+
+    cout << "\n--- First Fit Memory Allocation ---\n";
+
+    vector<int> holes, processes;
+
+    if (!getAllocationInput(holes, processes))
+        return;
+
+    vector<AllocationResult> results = firstFit(holes, processes);
 
     printAllocationSummary(results, holes);
 }

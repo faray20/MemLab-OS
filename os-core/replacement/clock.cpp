@@ -3,24 +3,16 @@
 
 using namespace std;
 
-void runClock() {
+ReplacementResult clockReplace(const vector<int>& refs, int frameCount) {
 
-    cout << "\n--- Clock Page Replacement ---\n";
-
-    vector<int> refs;
-    int frameCount;
-
-    if (!readReplacementInput(refs, frameCount))
-        return;
+    ReplacementResult result;
+    result.hits = 0;
+    result.faults = 0;
 
     vector<int> frames(frameCount, -1);
     vector<int> referenceBit(frameCount, 0);
 
     int hand = 0;
-    int hits = 0;
-    int faults = 0;
-
-    cout << "Page\tFrames\t\tResult\n";
 
     for (int page : refs) {
 
@@ -36,15 +28,17 @@ void runClock() {
 
         bool hit = existing != -1;
 
+        int evicted = -1;
+
         if (hit) {
 
-            ++hits;
+            ++result.hits;
 
             referenceBit[existing] = 1;
         }
         else {
 
-            ++faults;
+            ++result.faults;
 
             while (frames[hand] != -1 &&
                    referenceBit[hand] == 1) {
@@ -54,6 +48,7 @@ void runClock() {
                 hand = (hand + 1) % frameCount;
             }
 
+            evicted = frames[hand];
             frames[hand] = page;
 
             referenceBit[hand] = 1;
@@ -61,8 +56,21 @@ void runClock() {
             hand = (hand + 1) % frameCount;
         }
 
-        printReplacementStep(page, frames, hit);
+        result.steps.push_back({page, frames, hit, evicted});
     }
 
-    printReplacementTotals(hits, faults);
+    return result;
+}
+
+void runClock() {
+
+    cout << "\n--- Clock Page Replacement ---\n";
+
+    vector<int> refs;
+    int frameCount;
+
+    if (!readReplacementInput(refs, frameCount))
+        return;
+
+    printReplacementResult(clockReplace(refs, frameCount));
 }

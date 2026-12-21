@@ -3,23 +3,14 @@
 
 using namespace std;
 
-void runLRU() {
+ReplacementResult lruReplace(const vector<int>& refs, int frameCount) {
 
-    cout << "\n--- LRU Page Replacement ---\n";
-
-    vector<int> refs;
-    int frameCount;
-
-    if (!readReplacementInput(refs, frameCount))
-        return;
+    ReplacementResult result;
+    result.hits = 0;
+    result.faults = 0;
 
     vector<int> frames(frameCount, -1);
     vector<int> lastUsed(frameCount, -1);
-
-    int hits = 0;
-    int faults = 0;
-
-    cout << "Page\tFrames\t\tResult\n";
 
     for (int time = 0; time < static_cast<int>(refs.size()); time++) {
 
@@ -33,9 +24,11 @@ void runLRU() {
 
         bool hit = it != frames.end();
 
+        int evicted = -1;
+
         if (hit) {
 
-            ++hits;
+            ++result.hits;
 
             int index = static_cast<int>(it - frames.begin());
 
@@ -43,7 +36,7 @@ void runLRU() {
         }
         else {
 
-            ++faults;
+            ++result.faults;
 
             int index = -1;
 
@@ -66,12 +59,26 @@ void runLRU() {
                 }
             }
 
+            evicted = frames[index];
             frames[index] = page;
             lastUsed[index] = time;
         }
 
-        printReplacementStep(page, frames, hit);
+        result.steps.push_back({page, frames, hit, evicted});
     }
 
-    printReplacementTotals(hits, faults);
+    return result;
+}
+
+void runLRU() {
+
+    cout << "\n--- LRU Page Replacement ---\n";
+
+    vector<int> refs;
+    int frameCount;
+
+    if (!readReplacementInput(refs, frameCount))
+        return;
+
+    printReplacementResult(lruReplace(refs, frameCount));
 }

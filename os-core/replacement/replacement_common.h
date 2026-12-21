@@ -9,6 +9,27 @@
 
 using namespace std;
 
+// One row of the simulation: the page referenced, frame contents after it,
+// whether it was a hit, and which page was evicted (-1 if none).
+struct ReplacementStep {
+    int page;
+    vector<int> frames;
+    bool hit;
+    int evicted;
+};
+
+struct ReplacementResult {
+    vector<ReplacementStep> steps;
+    int hits;
+    int faults;
+};
+
+// Core algorithms: no input/output, used by both the menu and the API.
+ReplacementResult fifoReplace(const vector<int>& refs, int frameCount);
+ReplacementResult lruReplace(const vector<int>& refs, int frameCount);
+ReplacementResult optimalReplace(const vector<int>& refs, int frameCount);
+ReplacementResult clockReplace(const vector<int>& refs, int frameCount);
+
 inline bool readReplacementInput(
     vector<int>& refs,
     int& frameCount) {
@@ -67,6 +88,16 @@ inline void printReplacementTotals(int hits, int faults) {
 
     cout << "\nTotal page hits: " << hits
               << "\nTotal page faults: " << faults << "\n";
+}
+
+inline void printReplacementResult(const ReplacementResult& result) {
+
+    cout << "Page\tFrames\t\tResult\n";
+
+    for (const auto& step : result.steps)
+        printReplacementStep(step.page, step.frames, step.hit);
+
+    printReplacementTotals(result.hits, result.faults);
 }
 
 #endif
