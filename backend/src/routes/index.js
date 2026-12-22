@@ -26,6 +26,7 @@ router.get('/', (req, res) => {
                 'POST   /api/paging',
                 'GET    /api/replacement',
                 'POST   /api/replacement/:algorithm',
+                'POST   /api/replacement/:algorithm/compare',
                 'GET    /api/runs',
                 'GET    /api/runs/:id',
                 'DELETE /api/runs/:id',

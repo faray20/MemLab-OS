@@ -22,4 +22,19 @@ function validateReplacement(body) {
     return { errors, value: { frames, references } };
 }
 
-module.exports = { validateReplacement, LIMITS };
+// Body: { references: [...], minFrames: 1, maxFrames: 6 }
+// Used to compare fault counts for different frame counts (Belady's anomaly).
+function validateCompare(body) {
+    const errors = [];
+
+    const references = readReferences(body, errors);
+    const minFrames = readInt(body, 'minFrames', 1, LIMITS.maxFrames, errors);
+    const maxFrames = readInt(body, 'maxFrames', 1, LIMITS.maxFrames, errors);
+
+    if (minFrames !== undefined && maxFrames !== undefined && minFrames > maxFrames)
+        errors.push({ field: 'maxFrames', message: 'maxFrames must be greater than or equal to minFrames' });
+
+    return { errors, value: { references, minFrames, maxFrames } };
+}
+
+module.exports = { validateReplacement, validateCompare, LIMITS };
