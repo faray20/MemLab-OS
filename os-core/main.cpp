@@ -4,7 +4,12 @@
 
 using namespace std;
 
-int main() {
+int main(int argc, char* argv[]) {
+
+    // Arguments given: run one algorithm and print JSON (backend mode)
+    if (argc > 1)
+        return runApi(argc, argv);
+
     int choice;
 
     while (true) {

@@ -1,5 +1,6 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -Wpedantic -O2
+LDFLAGS = -static-libgcc -static-libstdc++
 
 SOURCES = main.cpp \
           allocation/first_fit.cpp \
@@ -10,14 +11,21 @@ SOURCES = main.cpp \
           replacement/fifo.cpp \
           replacement/lru.cpp \
           replacement/optimal.cpp \
-          replacement/clock.cpp
+          replacement/clock.cpp \
+          api/api_mode.cpp
+
+HEADERS = common.h \
+          allocation/allocation_common.h \
+          paging/paging.h \
+          replacement/replacement_common.h \
+          api/json_writer.h
 
 TARGET = memlab
 
 all: $(TARGET)
 
-$(TARGET): $(SOURCES)
-	$(CXX) $(CXXFLAGS) $(SOURCES) -o $(TARGET)
+$(TARGET): $(SOURCES) $(HEADERS)
+	$(CXX) $(CXXFLAGS) $(SOURCES) -o $(TARGET) $(LDFLAGS)
 
 clean:
 	rm -f $(TARGET) $(TARGET).exe

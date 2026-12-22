@@ -1,0 +1,5 @@
+os-core/memlab
+os-core/memlab.exe
+*.o
+node_modules/
+.env

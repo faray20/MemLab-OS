@@ -23,4 +23,7 @@ void runLRU();
 void runOptimal();
 void runClock();
 
+// API mode used by the backend (api/api_mode.cpp)
+int runApi(int argc, char* argv[]);
+
 #endif
