@@ -6,6 +6,7 @@ const allocationRoutes = require('./allocation.routes');
 const pagingRoutes = require('./paging.routes');
 const replacementRoutes = require('./replacement.routes');
 const runsRoutes = require('./runs.routes');
+const tracesRoutes = require('./traces.routes');
 
 const router = express.Router();
 
@@ -28,6 +29,12 @@ router.get('/', (req, res) => {
                 'GET    /api/runs',
                 'GET    /api/runs/:id',
                 'DELETE /api/runs/:id',
+                'GET    /api/traces',
+                'POST   /api/traces',
+                'POST   /api/traces/upload',
+                'GET    /api/traces/:id',
+                'DELETE /api/traces/:id',
+                'POST   /api/traces/:id/run',
             ],
         },
     });
@@ -45,5 +52,6 @@ router.use('/allocation', allocationRoutes);
 router.use('/paging', pagingRoutes);
 router.use('/replacement', replacementRoutes);
 router.use('/runs', runsRoutes);
+router.use('/traces', tracesRoutes);
 
 module.exports = router;
