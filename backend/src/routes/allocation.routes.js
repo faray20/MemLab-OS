@@ -1,5 +1,7 @@
 const express = require('express');
 const memlab = require('../services/memlabService');
+const { validate, checkAlgorithm } = require('../middleware/validate');
+const { validateAllocation } = require('../validators/allocation.validator');
 
 const router = express.Router();
 
@@ -10,9 +12,14 @@ router.get('/', (req, res) => {
 
 // POST /api/allocation/:algorithm
 // Body: { "blocks": [100, 500, 200], "processes": [212, 417] }
-router.post('/:algorithm', async (req, res) => {
-    const data = await memlab.runAllocation(req.params.algorithm, req.body);
-    res.json({ success: true, data });
-});
+router.post(
+    '/:algorithm',
+    checkAlgorithm(memlab.ALLOCATION_ALGORITHMS, 'allocation'),
+    validate(validateAllocation),
+    async (req, res) => {
+        const data = await memlab.runAllocation(req.params.algorithm, req.body);
+        res.json({ success: true, data });
+    }
+);
 
 module.exports = router;
