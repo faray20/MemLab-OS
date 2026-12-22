@@ -1,4 +1,5 @@
 const express = require('express');
+const pool = require('../db/pool');
 const memlab = require('../services/memlabService');
 const allocationRoutes = require('./allocation.routes');
 const pagingRoutes = require('./paging.routes');
@@ -13,21 +14,22 @@ router.get('/', (req, res) => {
         data: {
             name: 'MemLab API',
             endpoints: [
-                'GET  /api/health',
-                'GET  /api/allocation',
-                'POST /api/allocation/:algorithm',
-                'POST /api/paging',
-                'GET  /api/replacement',
-                'POST /api/replacement/:algorithm',
+                'GET    /api/health',
+                'GET    /api/allocation',
+                'POST   /api/allocation/:algorithm',
+                'POST   /api/paging',
+                'GET    /api/replacement',
+                'POST   /api/replacement/:algorithm',
             ],
         },
     });
 });
 
-// GET /api/health - checks the server and the C++ OS core
+// GET /api/health - checks the server, the C++ OS core and the database
 router.get('/health', async (req, res) => {
     const core = await memlab.checkCore();
-    res.json({ success: true, data: { server: 'ok', core: core.message } });
+    await pool.query('SELECT 1');
+    res.json({ success: true, data: { server: 'ok', core: core.message, database: 'ok' } });
 });
 
 router.use('/allocation', allocationRoutes);
