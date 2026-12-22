@@ -1,9 +1,11 @@
-// Creates the database and tables.
-// Usage (from backend/):  npm run db:setup
+// Creates the database and tables, then loads seed data.
+// Usage (from backend/):  npm run db:setup        schema + seed
+//                         npm run db:setup -- --no-seed
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
 const config = require('../src/config');
+const { seed } = require('./seed');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -38,6 +40,10 @@ async function main() {
     await conn.end();
     console.log(`Schema ready in database "${database}"`);
 
+    if (!process.argv.includes('--no-seed'))
+        await seed();
+
+    await require('../src/db/pool').end();
 }
 
 main().catch((err) => {
