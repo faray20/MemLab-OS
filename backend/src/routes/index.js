@@ -5,6 +5,7 @@ const authRoutes = require('./auth.routes');
 const allocationRoutes = require('./allocation.routes');
 const pagingRoutes = require('./paging.routes');
 const replacementRoutes = require('./replacement.routes');
+const runsRoutes = require('./runs.routes');
 
 const router = express.Router();
 
@@ -24,6 +25,9 @@ router.get('/', (req, res) => {
                 'POST   /api/paging',
                 'GET    /api/replacement',
                 'POST   /api/replacement/:algorithm',
+                'GET    /api/runs',
+                'GET    /api/runs/:id',
+                'DELETE /api/runs/:id',
             ],
         },
     });
@@ -40,5 +44,6 @@ router.use('/auth', authRoutes);
 router.use('/allocation', allocationRoutes);
 router.use('/paging', pagingRoutes);
 router.use('/replacement', replacementRoutes);
+router.use('/runs', runsRoutes);
 
 module.exports = router;
