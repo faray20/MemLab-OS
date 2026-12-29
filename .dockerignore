@@ -1,0 +1,11 @@
+# Keep the backend image small and free of local secrets.
+**/node_modules
+**/.env
+**/dist
+os-core/memlab
+os-core/memlab.exe
+**/*.o
+.git
+frontend
+*.md
+*.docx
