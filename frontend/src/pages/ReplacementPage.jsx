@@ -4,6 +4,7 @@ import { runReplacement } from '../api/simulationApi';
 import { ErrorAlert } from '../components/ui/Alert';
 import EmptyState from '../components/ui/EmptyState';
 import PageHeader from '../components/ui/PageHeader';
+import BeladyPanel from '../features/replacement/BeladyPanel';
 import ReplacementForm from '../features/replacement/ReplacementForm';
 import ReplacementResult from '../features/replacement/ReplacementResult';
 import TraceTools from '../features/traces/TraceTools';
@@ -65,6 +66,11 @@ export default function ReplacementPage() {
                     )}
 
                     {result && <ReplacementResult key={result.runId} result={result} autoPlay />}
+
+                    <BeladyPanel
+                        references={values.references}
+                        onUseExample={(references) => setValues({ ...values, references })}
+                    />
                 </div>
             </div>
         </>
