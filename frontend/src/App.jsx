@@ -9,6 +9,7 @@ import PagingPage from './pages/PagingPage';
 import ReplacementPage from './pages/ReplacementPage';
 import RunDetailPage from './pages/RunDetailPage';
 import SignupPage from './pages/SignupPage';
+import TracesPage from './pages/TracesPage';
 
 export default function App() {
     return (
@@ -25,6 +26,7 @@ export default function App() {
                     <Route path="/paging" element={<PagingPage />} />
                     <Route path="/history" element={<HistoryPage />} />
                     <Route path="/history/:id" element={<RunDetailPage />} />
+                    <Route path="/traces" element={<TracesPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                 </Route>
             </Route>
