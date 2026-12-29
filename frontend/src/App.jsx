@@ -4,6 +4,7 @@ import { GuestRoute, ProtectedRoute } from './components/layout/RouteGuards';
 import AllocationPage from './pages/AllocationPage';
 import LoginPage from './pages/LoginPage';
 import NotFoundPage from './pages/NotFoundPage';
+import PagingPage from './pages/PagingPage';
 import ReplacementPage from './pages/ReplacementPage';
 import SignupPage from './pages/SignupPage';
 
@@ -19,6 +20,7 @@ export default function App() {
                 <Route element={<AppLayout />}>
                     <Route path="/allocation" element={<AllocationPage />} />
                     <Route path="/replacement" element={<ReplacementPage />} />
+                    <Route path="/paging" element={<PagingPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                 </Route>
             </Route>

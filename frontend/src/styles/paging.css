@@ -1,0 +1,120 @@
+/* ---------- Paging ---------- */
+.address-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.5rem;
+}
+
+.flow-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.1rem;
+    min-width: 120px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    animation: fade-up 0.3s ease-out;
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+
+.flow-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.flow-value {
+    font-family: var(--mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.flow-box small {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.flow-good { border-color: var(--good); background: var(--good-soft); }
+.flow-bad { border-color: var(--bad); background: var(--bad-soft); }
+.flow-muted { background: var(--surface-2); }
+
+.split-page { color: var(--accent); }
+.split-sep { color: var(--line-strong); padding: 0 0.3rem; }
+.split-offset { color: var(--p1); }
+
+.flow-arrow {
+    align-self: center;
+    color: var(--muted);
+    font-size: 1.2rem;
+}
+
+.paging-tables {
+    display: grid;
+    grid-template-columns: minmax(180px, 260px) 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 720px) {
+    .paging-tables {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mini-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.phys-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 0.4rem;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.phys-frame {
+    display: flex;
+    flex-direction: column;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.phys-name {
+    font-size: 0.72rem;
+    color: var(--muted);
+}
+
+.phys-page {
+    font-family: var(--mono);
+    font-weight: 700;
+}
+
+.phys-free {
+    background: repeating-linear-gradient(-45deg, #f3f4f7 0 6px, #eaedf2 6px 12px);
+}
+
+.phys-free .phys-page {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.phys-current {
+    border-color: var(--good);
+    background: var(--good-soft);
+    box-shadow: 0 0 0 2px var(--good-soft);
+}
