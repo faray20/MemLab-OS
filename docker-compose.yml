@@ -1,0 +1,68 @@
+# MemLab full stack: MySQL + backend (with the C++ core) + frontend.
+#
+#   docker compose up --build        start everything, then open http://localhost:8080
+#   docker compose down              stop (the database is kept in the mysql-data volume)
+#   docker compose down -v           stop and delete the database
+#
+# Works without any setup. To change passwords or ports, copy .env.example
+# (in this folder) to .env and edit it; docker compose reads it automatically.
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: memlab-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-memlab}
+      MYSQL_DATABASE: ${DB_NAME:-memlab}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: memlab-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PORT: 5000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:-memlab}
+      DB_NAME: ${DB_NAME:-memlab}
+      # The database is only reachable inside the Docker network.
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: "true"
+      JWT_SECRET: ${JWT_SECRET:-local-docker-secret-change-me}
+      MEMLAB_BIN: /app/os-core/memlab
+    ports:
+      - "${BACKEND_PORT:-5000}:5000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:5000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  frontend:
+    build: ./frontend
+    container_name: memlab-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+volumes:
+  mysql-data:
