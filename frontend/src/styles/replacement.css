@@ -1,0 +1,201 @@
+/* ---------- Page frames (current step) ---------- */
+.frame-view {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.frame-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    border: 2px solid var(--ink-2);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.frame-name {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.frame-page {
+    font-size: 1.7rem;
+    font-weight: 700;
+    font-family: var(--mono);
+}
+
+.frame-empty .frame-page {
+    color: var(--line-strong);
+}
+
+.frame-hit {
+    background: var(--good-soft);
+    border-color: var(--good);
+    transform: scale(1.05);
+}
+
+.frame-fault {
+    background: var(--bad-soft);
+    border-color: var(--bad);
+    animation: pop 0.35s ease-out;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.9); }
+    60% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* ---------- Frame timeline grid ---------- */
+.frame-grid-wrap {
+    scroll-behavior: smooth;
+}
+
+.frame-grid {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+}
+
+.frame-grid th,
+.frame-grid td {
+    width: 38px;
+    min-width: 38px;
+    height: 34px;
+    text-align: center;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.frame-grid th[scope='row'] {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 64px;
+    padding: 0 0.6rem;
+    background: var(--surface-2);
+    font-family: var(--font);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-align: left;
+}
+
+.frame-grid thead th {
+    background: var(--surface-2);
+}
+
+.frame-grid thead button {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: none;
+    font: inherit;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.frame-grid .col-future {
+    opacity: 0.35;
+}
+
+.frame-grid td.col-future.cell-hit,
+.frame-grid td.col-future.cell-fault {
+    background: none;
+}
+
+.frame-grid .col-current {
+    box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent);
+}
+
+.frame-grid thead .col-current {
+    background: var(--accent);
+}
+
+.frame-grid thead .col-current button {
+    color: #fff;
+}
+
+.cell-hit {
+    background: var(--good-soft);
+    color: var(--good);
+    font-weight: 700;
+}
+
+.cell-fault {
+    background: var(--bad-soft);
+    color: var(--bad);
+    font-weight: 700;
+}
+
+.grid-evicted td {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.mark {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.mark-hit { background: var(--good); }
+.mark-fault { background: var(--bad); }
+
+/* ---------- Belady chart ---------- */
+.belady-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(110px, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+}
+
+.belady-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+@media (max-width: 520px) {
+    .belady-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+.belady-result {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.belady-chart {
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+}
+
+.belady-chart .grid-line { stroke: var(--line); stroke-width: 1; }
+.belady-chart .axis-text { fill: var(--muted); font-size: 12px; font-family: var(--font); }
+.belady-chart .axis-title { fill: var(--ink-2); font-size: 12px; font-weight: 600; font-family: var(--font); }
+.belady-chart .bar { fill: var(--accent); opacity: 0.85; }
+.belady-chart .bar-anomaly { fill: var(--bad); opacity: 1; }
+.belady-chart .value-text { fill: var(--ink); font-size: 13px; font-weight: 700; font-family: var(--mono); }
+.belady-chart .value-anomaly { fill: var(--bad); }
+.belady-chart .trend-line { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 4 4; }
