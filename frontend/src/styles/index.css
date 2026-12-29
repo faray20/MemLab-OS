@@ -1,5 +1,6 @@
 @import './components.css';
 @import './pages.css';
+@import './allocation.css';
 
 /* ---------- Design tokens ---------- */
 :root {
