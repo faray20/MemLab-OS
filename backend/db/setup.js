@@ -27,26 +27,38 @@ async function connectWithRetry(options, attempts = 15) {
     }
 }
 
-async function main() {
+// Creates the database and tables if they are missing, then adds the seed data.
+// Also used by the Vercel entry point (api/index.js) on its first request.
+async function setupDatabase({ withSeed = true, attempts = 15 } = {}) {
     const { database, ...server } = config.db;
 
     if (!/^\w+$/.test(database))
         throw new Error(`Invalid DB_NAME "${database}" (letters, numbers and _ only)`);
 
-    const conn = await connectWithRetry({ ...server, multipleStatements: true });
-    await conn.query(`CREATE DATABASE IF NOT EXISTS \`${database}\``);
-    await conn.query(`USE \`${database}\``);
-    await conn.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
-    await conn.end();
+    const conn = await connectWithRetry({ ...server, multipleStatements: true }, attempts);
+    try {
+        await conn.query(`CREATE DATABASE IF NOT EXISTS \`${database}\``);
+        await conn.query(`USE \`${database}\``);
+        await conn.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
+    } finally {
+        await conn.end();
+    }
     console.log(`Schema ready in database "${database}"`);
 
-    if (!process.argv.includes('--no-seed'))
+    if (withSeed)
         await seed();
+}
 
+async function main() {
+    await setupDatabase({ withSeed: !process.argv.includes('--no-seed') });
     await require('../src/db/pool').end();
 }
 
-main().catch((err) => {
-    console.error('Database setup failed:', err.code || '', err.message);
-    process.exit(1);
-});
+if (require.main === module) {
+    main().catch((err) => {
+        console.error('Database setup failed:', err.code || '', err.message);
+        process.exit(1);
+    });
+}
+
+module.exports = { setupDatabase };

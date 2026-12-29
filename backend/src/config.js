@@ -32,6 +32,10 @@ module.exports = {
         // MySQL 8 login over a non-TLS connection needs this. Only enable it when
         // the database is on this machine or a private network.
         allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true',
+        // Cloud databases (for example TiDB Cloud) need an encrypted connection.
+        ...(process.env.DB_SSL === 'true' && {
+            ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true },
+        }),
     },
 
     jwtSecret: process.env.JWT_SECRET || 'memlab-dev-secret-change-me',
