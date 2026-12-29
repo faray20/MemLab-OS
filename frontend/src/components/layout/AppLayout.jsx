@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 const LINKS = [
     { to: '/', label: 'Dashboard', end: true },
@@ -11,6 +12,7 @@ const LINKS = [
 ];
 
 export default function AppLayout() {
+    const { user, logout } = useAuth();
     const [menuOpen, setMenuOpen] = useState(false);
     const location = useLocation();
 
@@ -41,6 +43,12 @@ export default function AppLayout() {
                             {link.label}
                         </NavLink>
                     ))}
+                    <div className="nav-user">
+                        <span title={user?.email}>{user?.name}</span>
+                        <button type="button" className="btn btn-small btn-ghost" onClick={logout}>
+                            Log out
+                        </button>
+                    </div>
                 </nav>
             </header>
 

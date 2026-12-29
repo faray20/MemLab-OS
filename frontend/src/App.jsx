@@ -1,12 +1,22 @@
 import { Route, Routes } from 'react-router-dom';
 import AppLayout from './components/layout/AppLayout';
+import { GuestRoute, ProtectedRoute } from './components/layout/RouteGuards';
+import LoginPage from './pages/LoginPage';
 import NotFoundPage from './pages/NotFoundPage';
+import SignupPage from './pages/SignupPage';
 
 export default function App() {
     return (
         <Routes>
-            <Route element={<AppLayout />}>
-                <Route path="*" element={<NotFoundPage />} />
+            <Route element={<GuestRoute />}>
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/signup" element={<SignupPage />} />
+            </Route>
+
+            <Route element={<ProtectedRoute />}>
+                <Route element={<AppLayout />}>
+                    <Route path="*" element={<NotFoundPage />} />
+                </Route>
             </Route>
         </Routes>
     );
